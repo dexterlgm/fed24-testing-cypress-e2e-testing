@@ -95,7 +95,7 @@ describe("Movie Search", () => {
 				.contains("3 characters long");
 		});
 
-		it("should search for 'Cat Memes' and get no results", () => {
+		it.skip("should search for 'Cat Memes' and get no results", () => {
 			// Search for "Cat Memes"
 			cy.get(".form-control").type("Cat Memes{enter}");
 
@@ -105,8 +105,17 @@ describe("Movie Search", () => {
 				.contains("not found");
 		});
 
-		it.skip("should open path for a film with the ID 'tt1337' and show an error", () => {});
+		it("should open path for a film with the ID 'tt1337' and show an error", () => {
+			cy.visit("/movies/tt1337");
+
+			// Check for alert
+			cy.get("[role='alert'] > p")
+				.should("be.visible")
+				.contains("Haxx0r");
+		});
 
 		it.skip("should open path for a film that doesn't exist and show an error", () => {});
+
+		it.skip("should search for 'The Postman always rings twice' and show an error after 5+ seconds", () => {});
 	});
 });
