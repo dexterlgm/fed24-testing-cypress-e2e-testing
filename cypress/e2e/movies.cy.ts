@@ -2,6 +2,7 @@ describe("Movie Search", () => {
 	beforeEach(() => {
 		cy.visit("/");
 
+		// Make sure page has loaded
 		cy.get(".form-control").should("be.visible");
 	});
 
@@ -14,7 +15,14 @@ describe("Movie Search", () => {
 	});
 
 	context("Unhappy paths", () => {
-		it.skip("should not allow users to do empty searches", () => {});
+		it("should not allow users to do empty searches", () => {
+			cy.get(".form-control").type("{enter}");
+
+			// Check for alert
+			cy.get(".alert > p")
+				.should("be.visible")
+				.contains("tried to search");
+		});
 
 		it.skip("should not allow searches under 3 chars", () => {});
 	});
