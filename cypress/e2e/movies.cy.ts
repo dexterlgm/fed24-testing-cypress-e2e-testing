@@ -17,7 +17,23 @@ describe("Movie Search", () => {
 			cy.get("#loading-wrapper").should("be.visible");
 		});
 
-		it.skip("should remove loading spinner when search is finished", () => {});
+		it("should remove loading spinner when search is finished", () => {
+			// Search with a valid title
+			cy.get(".form-control").type(`${title}{enter}`);
+
+			// Check for spinner
+			cy.get("#loading-wrapper")
+				.should("be.visible")
+				.then(() => {
+					// Wait for the list of movies to be loaded
+					cy.get(".movie-list")
+						.should("be.visible")
+						// Make sure the spinner has been removed
+						.then(() => {
+							cy.get("#loading-wrapper").should("not.exist");
+						});
+				});
+		});
 
 		it.skip("should search for 'The Matrix' and get at least 6 results", () => {
 			// Search with a valid title
