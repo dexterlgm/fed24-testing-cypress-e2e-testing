@@ -17,7 +17,18 @@ describe("Movie Search", () => {
 			cy.get("#loading-wrapper").should("be.visible");
 		});
 
-		it.skip("should search for 'The Matrix' and get x amount results", () => {});
+		it("should search for 'The Matrix' and get at least 6 results", () => {
+			// Search with a valid title
+			cy.get(".form-control").type(`${title}{enter}`);
+
+			// Wait for list of movies to load
+			cy.get(".movie-list", { timeout: 5000 })
+				.should("be.visible")
+				.within(() => {
+					// Check that the list contains at least 6 movies
+					cy.get(".movie-list-item").eq(5).should("be.visible");
+				});
+		});
 
 		it.skip("should search and click on a result, new page shows the correct movie", () => {});
 	});
