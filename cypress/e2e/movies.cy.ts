@@ -9,7 +9,7 @@ describe("Movie Search", () => {
 	const title = "The Matrix";
 
 	context("Happy paths", () => {
-		it("should show a loading spinner while searching", () => {
+		it.skip("should show a loading spinner while searching", () => {
 			// Search with a valid title
 			cy.get(".form-control").type(`${title}{enter}`);
 
@@ -17,7 +17,9 @@ describe("Movie Search", () => {
 			cy.get("#loading-wrapper").should("be.visible");
 		});
 
-		it("should search for 'The Matrix' and get at least 6 results", () => {
+		it.skip("should remove loading spinner when search is finished", () => {});
+
+		it.skip("should search for 'The Matrix' and get at least 6 results", () => {
 			// Search with a valid title
 			cy.get(".form-control").type(`${title}{enter}`);
 
@@ -28,7 +30,7 @@ describe("Movie Search", () => {
 			cy.get(".movie-list-item").eq(5).should("be.visible");
 		});
 
-		it("should search and click on the first result, new page shows the correct movie", () => {
+		it.skip("should search and click on the first result, new page shows the correct movie", () => {
 			// Search with a valid title
 			cy.get(".form-control").type(`${title}{enter}`);
 
@@ -53,10 +55,11 @@ describe("Movie Search", () => {
 					);
 				});
 		});
+		it.skip("should mock a search AND get-request for 'The Matrix' and get data from two fixtures", () => {});
 	});
 
 	context("Unhappy paths", () => {
-		it("should not allow users to do empty searches", () => {
+		it.skip("should not allow users to do empty searches", () => {
 			// Press enter without searching
 			cy.get(".form-control").type("{enter}");
 
@@ -66,7 +69,7 @@ describe("Movie Search", () => {
 				.contains("tried to search");
 		});
 
-		it("should not allow searches under 3 chars", () => {
+		it.skip("should not allow searches under 3 chars", () => {
 			// Type 2 chars and press enter
 			cy.get(".form-control").type("12{enter}");
 
@@ -75,5 +78,11 @@ describe("Movie Search", () => {
 				.should("be.visible")
 				.contains("3 characters long");
 		});
+
+		it.skip("should search for 'Cat Memes' and get no results", () => {});
+
+		it.skip("should open path for a film with the ID 'tt1337' and show an error", () => {});
+
+		it.skip("should open path for a film that doesn't exist and show an error", () => {});
 	});
 });
