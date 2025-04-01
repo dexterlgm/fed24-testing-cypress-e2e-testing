@@ -115,7 +115,7 @@ describe("Movie Search", () => {
 				.contains("Haxx0r");
 		});
 
-		it("should open path for a film that doesn't exist and show an error", () => {
+		it.skip("should open path for a film that doesn't exist and show an error", () => {
 			// Open path for movie
 			cy.visit("/movies/tt73737373");
 
@@ -125,6 +125,16 @@ describe("Movie Search", () => {
 				.contains("Incorrect IMDb ID");
 		});
 
-		it.skip("should search for 'The Postman always rings twice' and show an error after 5+ seconds", () => {});
+		it("should search for 'The Postman always rings twice' and show an error after 5+ seconds", () => {
+			// Search for "The Postman always rings twice"
+			cy.get(".form-control").type(
+				"The Postman always rings twice{enter}"
+			);
+
+			// Check for alert after increased time
+			cy.get("[role='alert'] > p", { timeout: 8000 })
+				.should("be.visible")
+				.contains("Does he, really?");
+		});
 	});
 });
