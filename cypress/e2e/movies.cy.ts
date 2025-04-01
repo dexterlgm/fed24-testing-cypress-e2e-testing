@@ -22,15 +22,37 @@ describe("Movie Search", () => {
 			cy.get(".form-control").type(`${title}{enter}`);
 
 			// Wait for list of movies to load
-			cy.get(".movie-list", { timeout: 5000 })
-				.should("be.visible")
-				.within(() => {
-					// Check that the list contains at least 6 movies
-					cy.get(".movie-list-item").eq(5).should("be.visible");
-				});
+			cy.get(".movie-list").should("be.visible");
+
+			// Check that the list contains at least 6 movies
+			cy.get(".movie-list-item").eq(5).should("be.visible");
 		});
 
-		it.skip("should search and click on a result, new page shows the correct movie", () => {});
+		it("should search and click on the first result, new page shows the correct movie", () => {
+			// Search with a valid title
+			cy.get(".form-control").type(`${title}{enter}`);
+
+			// Wait for list of movies to load
+			cy.get(".movie-list").should("be.visible");
+
+			// Get the first movie
+			cy.get(".movie-list-item > div")
+				.eq(0)
+				.should("be.visible")
+				.within(() => {
+					// Click the link for more details
+					cy.get(".card-link").click();
+				})
+				// Get the ID of the clicked movie
+				.invoke("attr", "data-imdb-id")
+				.then((movieId) => {
+					// Compare the pathname with the movie ID
+					cy.location("pathname").should(
+						"equal",
+						`/movies/${movieId}`
+					);
+				});
+		});
 	});
 
 	context("Unhappy paths", () => {
