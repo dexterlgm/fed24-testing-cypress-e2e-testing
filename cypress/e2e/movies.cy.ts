@@ -16,6 +16,7 @@ describe("Movie Search", () => {
 
 	context("Unhappy paths", () => {
 		it("should not allow users to do empty searches", () => {
+			// Press enter without searching
 			cy.get(".form-control").type("{enter}");
 
 			// Check for alert
@@ -24,6 +25,14 @@ describe("Movie Search", () => {
 				.contains("tried to search");
 		});
 
-		it.skip("should not allow searches under 3 chars", () => {});
+		it("should not allow searches under 3 chars", () => {
+			// Type 2 chars and press enter
+			cy.get(".form-control").type("12{enter}");
+
+			// Check for alert
+			cy.get(".alert > p")
+				.should("be.visible")
+				.contains("3 characters long");
+		});
 	});
 });
