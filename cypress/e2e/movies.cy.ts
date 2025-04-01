@@ -6,8 +6,16 @@ describe("Movie Search", () => {
 		cy.get(".form-control").should("be.visible");
 	});
 
+	const title = "The Matrix";
+
 	context("Happy paths", () => {
-		it.skip("should show a loading spinner while searching", () => {});
+		it("should show a loading spinner while searching", () => {
+			// Search with a valid title
+			cy.get(".form-control").type(`${title}{enter}`);
+
+			// Check for spinner
+			cy.get("#loading-wrapper").should("be.visible");
+		});
 
 		it.skip("should search for 'The Matrix' and get x amount results", () => {});
 
