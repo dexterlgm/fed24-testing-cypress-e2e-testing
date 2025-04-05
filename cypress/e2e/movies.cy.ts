@@ -9,7 +9,7 @@ describe("Movie Search", () => {
 	const title = "The Matrix";
 
 	context("Happy paths", () => {
-		it.skip("should show a loading spinner while searching", () => {
+		it("should show a loading spinner while searching", () => {
 			// Search with a valid title
 			cy.get(".form-control").type(`${title}{enter}`);
 
@@ -17,7 +17,7 @@ describe("Movie Search", () => {
 			cy.get("#loading-wrapper").should("be.visible");
 		});
 
-		it.skip("should remove loading spinner when search is finished", () => {
+		it("should remove loading spinner when search is finished", () => {
 			// Search with a valid title
 			cy.get(".form-control").type(`${title}{enter}`);
 
@@ -35,7 +35,7 @@ describe("Movie Search", () => {
 				});
 		});
 
-		it.skip("should search for 'The Matrix' and get at least 6 results", () => {
+		it("should search for 'The Matrix' and get at least 6 results", () => {
 			// Search with a valid title
 			cy.get(".form-control").type(`${title}{enter}`);
 
@@ -46,7 +46,7 @@ describe("Movie Search", () => {
 			cy.get(".movie-list-item").eq(5).should("be.visible");
 		});
 
-		it.skip("should search and click on the first result, new page shows the correct movie", () => {
+		it("should search and click on the first result, new page shows the correct movie", () => {
 			// Search with a valid title
 			cy.get(".form-control").type(`${title}{enter}`);
 
@@ -71,11 +71,78 @@ describe("Movie Search", () => {
 					);
 				});
 		});
-		it.skip("should mock a search AND get-request for 'The Matrix' and get data from two fixtures", () => {});
+		it("should mock a search AND get-request for 'The Matrix' and get data from two fixtures", () => {
+			// Intercepting the API used for searching
+			cy.intercept(
+				"GET",
+				"https://www.omdbapi.com/?s=The%20Matrix&type=movie&apikey=c407a477",
+				{ fixture: "matrixsearch.json" }
+			).as("matrixSearch");
+
+			// Intercepting the API used for details about the movie
+			cy.intercept(
+				"GET",
+				"https://www.omdbapi.com/?i=tt0133093&apikey=c407a477",
+				{ fixture: "matrixdetails.json" }
+			).as("matrixDetails");
+
+			cy.get(".form-control").type("The Matrix{enter}");
+
+			cy.wait("@matrixSearch");
+
+			// Get first result and click
+			cy.get(".movie-list-item")
+				.should("be.visible")
+				.eq(0)
+				.within(() => {
+					cy.get(".card-title")
+						.invoke("prop", "textContent")
+						.should("equal", "The Matrix");
+					cy.get(".card-body > .card-link").click();
+				});
+
+			// Ensure the pathname of the movie we clicked on and movie we're getting the details of align
+			cy.location("pathname").should("contain", "tt0133093");
+
+			cy.wait("@matrixDetails");
+
+			// Check so that details ended up in correct places
+			cy.get(".card-body").within(() => {
+				cy.get(".card-title").should("contain", "The Matrix");
+				cy.get(".card-subtitle").should("contain", "1999");
+				cy.get(".card-text").should(
+					"contain",
+					"When a beautiful stranger leads computer hacker Neo"
+				);
+
+				cy.get(".list-group").within(() => {
+					cy.contains(".list-group-item", "Genre:").should(
+						"contain",
+						"Action, Sci-Fi"
+					);
+					cy.contains(".list-group-item", "Director:").should(
+						"contain",
+						"Lana Wachowski, Lilly Wachowski"
+					);
+					cy.contains(".list-group-item", "Actors:").should(
+						"contain",
+						"Keanu Reeves, Laurence Fishburne, Carrie-Anne Moss"
+					);
+					cy.contains(".list-group-item", "Runtime:").should(
+						"contain",
+						"136 min"
+					);
+					cy.contains(".list-group-item", "IMDB Rating:").should(
+						"contain",
+						"8.7"
+					);
+				});
+			});
+		});
 	});
 
 	context("Unhappy paths", () => {
-		it.skip("should not allow users to do empty searches", () => {
+		it("should not allow users to do empty searches", () => {
 			// Press enter without searching
 			cy.get(".form-control").type("{enter}");
 
@@ -85,7 +152,7 @@ describe("Movie Search", () => {
 				.contains("tried to search");
 		});
 
-		it.skip("should not allow searches under 3 chars", () => {
+		it("should not allow searches under 3 chars", () => {
 			// Type 2 chars and press enter
 			cy.get(".form-control").type("12{enter}");
 
@@ -95,7 +162,7 @@ describe("Movie Search", () => {
 				.contains("3 characters long");
 		});
 
-		it.skip("should search for 'Cat Memes' and get no results", () => {
+		it("should search for 'Cat Memes' and get no results", () => {
 			// Search for "Cat Memes"
 			cy.get(".form-control").type("Cat Memes{enter}");
 
@@ -105,7 +172,7 @@ describe("Movie Search", () => {
 				.contains("not found");
 		});
 
-		it.skip("should open path for a film with the ID 'tt1337' and show an error", () => {
+		it("should open path for a film with the ID 'tt1337' and show an error", () => {
 			// Open path for movie
 			cy.visit("/movies/tt1337");
 
@@ -115,7 +182,7 @@ describe("Movie Search", () => {
 				.contains("Haxx0r");
 		});
 
-		it.skip("should open path for a film that doesn't exist and show an error", () => {
+		it("should open path for a film that doesn't exist and show an error", () => {
 			// Open path for movie
 			cy.visit("/movies/tt73737373");
 
